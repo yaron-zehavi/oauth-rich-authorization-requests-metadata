@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-10-27T04:40:48.559502+00:00",
+  "timestamp": "2026-12-04T00:47:48.375411+00:00",
   "repo": "yaron-zehavi/oauth-rich-authorization-requests-metadata",
   "labels": [
     {
@@ -391,6 +391,22 @@
       "body": "Some failures are remediable not through a new grant but rather by a resource server state change performed by:\n\n- **Current user** (identified by token sub) must complete an interaction at a URL\n- **Another user**, such as a different resource owner needs to complete an interaction. For example change google document\u2019s sharing options. Reaching out to that user is out of scope. but it could be of value to inform the client of the failure's cause and whether that user is being contacted.\n\nProposal:\n\n- When current user must complete an interaction at URL, provide in authorization_remediation a `remediation_url` parameter alongside optional `expires_in`. This is synonymous with MCP elicitation. Security considerations:\n  - HTTPS only.\n  - Same-origin, eTLD+1 or sub-domain only.\n  - Url must not contain tokens, PII, or durable secrets.\n  - Url must not expose sensitive data about the user or resource identifiers enabling direct object access.\n  - Prefer opaque urls, short-lived, and single-purpose.\n  - Url must demand user authentication.\n- When another user must act:\n  - If RS does not want to provide information about it - provide no remediation parameters\n  - To inform the client another user's approval is needed - provide `status=owner-action-required`. This is a terminal failure and client should not poll.\n  - To inform the client another user's approval has been requested - provide `status=owner-approval-pending`. This means client may poll the resource so should be accompanied with `interval=n seconds`.\n",
       "createdAt": "2026-09-02T20:20:41Z",
       "updatedAt": "2026-09-03T13:25:39Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 19,
+      "id": "I_kwDOQ1ZTTM8AAAABkXNxlg",
+      "title": "Make the type metadata object extensible",
+      "url": "https://github.com/yaron-zehavi/oauth-rich-authorization-requests-metadata/issues/19",
+      "state": "OPEN",
+      "author": "ogazitt",
+      "authorAssociation": "NONE",
+      "assignees": [],
+      "labels": [],
+      "body": "Following up on your IETF 127 slide (\"AuthZEN mapping in RAR types metadata\", with the ask to consider adding `authzen_mapping` to a type's metadata object) and our email thread, here is the extensibility change as an issue, as you suggested.\n\nSection 5 defines a fixed set of members for an authorization details type metadata object, with no rule for others. COAZ-RAR adds two type-level members, `authzen_mapping` and `authzen_cells` (https://ogazitt.github.io/oauth-authzen/draft-gazitt-authzen-coaz-rar.html#declaring), and needs somewhere to put them.\n\nProposed text for Section 5, as you suggested it:\n\n> An authorization details type metadata object MAY contain members in addition to those defined by this specification. Recipients MUST ignore members they do not understand, unless another specification governing a recognized member defines different processing requirements.\n\nA registry of type metadata members would complement this, so that extensions don't collide. COAZ-RAR would register `authzen_mapping` and `authzen_cells` there.\n\nOne update since the slide: COAZ-RAR -01 is scoped to token issuance, so the consumer of the types metadata endpoint that it defines is the AS, applying the mapping when it decides whether to grant an entry. A resource server can still use the mapping as a shared vocabulary, but COAZ-RAR no longer defines RS behavior.\n",
+      "createdAt": "2026-12-02T02:09:19Z",
+      "updatedAt": "2026-12-02T02:09:19Z",
       "closedAt": null,
       "comments": []
     }
