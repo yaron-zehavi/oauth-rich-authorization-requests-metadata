@@ -258,6 +258,8 @@ Attribute definition:
 "examples":
 : OPTIONAL. An array of example authorization details objects. Examples are non-normative.
 
+An authorization details type metadata object MAY contain members in addition to those defined by this specification. Recipients MUST ignore members they do not understand, unless another specification governing a recognized member defines different processing requirements.
+
 See Examples {{metadata-examples}} for non-normative response example.
 
 # RAR objects in JWT access tokens
