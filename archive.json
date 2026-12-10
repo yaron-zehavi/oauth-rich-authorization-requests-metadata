@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-04T00:47:48.375411+00:00",
+  "timestamp": "2026-12-10T14:06:21.265260+00:00",
   "repo": "yaron-zehavi/oauth-rich-authorization-requests-metadata",
   "labels": [
     {
@@ -624,6 +624,32 @@
           "comments": []
         }
       ]
+    },
+    {
+      "number": 20,
+      "id": "PR_kwDOQ1ZTTM8AAAABVk7tVg",
+      "title": "Make the type metadata object extensible",
+      "url": "https://github.com/yaron-zehavi/oauth-rich-authorization-requests-metadata/pull/20",
+      "state": "OPEN",
+      "author": "ogazitt",
+      "authorAssociation": "NONE",
+      "assignees": [],
+      "labels": [],
+      "body": "Adds the extensibility rule for the type metadata object proposed in #19, using the wording you suggested.\n\nNot included: a registry of type metadata members, so extensions such as COAZ-RAR's `authzen_mapping` and `authzen_cells` don't collide. Happy to add an IANA section for one if you think the draft should have it, or to leave it for a later revision.\n\nAddresses #19.\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n",
+      "createdAt": "2026-12-09T21:55:07Z",
+      "updatedAt": "2026-12-09T21:55:07Z",
+      "baseRepository": "yaron-zehavi/oauth-rich-authorization-requests-metadata",
+      "baseRefName": "main",
+      "baseRefOid": "7f905fb77b24d2256e045def6449559026557880",
+      "headRepository": "ogazitt/oauth-rich-authorization-requests-metadata",
+      "headRefName": "type-metadata-extensibility",
+      "headRefOid": "242ebe161205f75030c5888c22e746486b36944b",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [],
+      "reviews": []
     }
   ]
 }
