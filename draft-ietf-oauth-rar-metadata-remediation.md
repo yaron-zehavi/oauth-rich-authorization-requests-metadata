@@ -258,6 +258,8 @@ Attribute definition:
 "examples":
 : OPTIONAL. An array of example authorization details objects. Examples are non-normative.
 
+An authorization details type metadata object MAY contain members in addition to those defined by this specification. Recipients MUST ignore members they do not understand, unless another specification governing a recognized member defines different processing requirements. Additional members of a type metadata object SHOULD be registered in the OAuth Authorization Details Type Metadata registry ({{type-metadata-registry}}).
+
 See Examples {{metadata-examples}} for non-normative response example.
 
 # RAR objects in JWT access tokens
@@ -412,6 +414,37 @@ This specification registers the following authorization server metadata paramet
 | Metadata Name | Metadata Description | Change Controller | Specification Document |
 |---------------|----------------------|-------------------|------------------------|
 | authorization_details_types_metadata_endpoint | URL of the Authorization Details Types Metadata endpoint | IETF | RFC XXXX, Section X |
+
+## OAuth Authorization Details Type Metadata Registry {#type-metadata-registry}
+
+This specification establishes the OAuth Authorization Details Type Metadata registry for members of an authorization details type metadata object. The registry is maintained in the "OAuth Parameters" registry group {{IANA.oauth-parameters}}.
+
+Values are registered on a Specification Required {{!RFC8126}} basis after a two-week review period on the oauth-ext-review@ietf.org mailing list, on the advice of one or more Designated Experts, as for the OAuth Authorization Server Metadata registry ({{Section 7.1 of RFC8414}}).
+
+Registration template:
+
+Metadata Name:
+: The name of the member, for example "schema". The name is case sensitive. Names that differ only in case SHOULD NOT be registered.
+
+Metadata Description:
+: Brief description of the member.
+
+Change Controller:
+: For IETF Stream RFCs, "IETF". For others, the name of the responsible party.
+
+Specification Document(s):
+: Reference to the document or documents that specify the member, preferably including URIs that can be used to retrieve copies of the documents.
+
+Initial registry contents:
+
+| Metadata Name | Metadata Description | Change Controller | Specification Document |
+|---------------|----------------------|-------------------|------------------------|
+| version | Version of the authorization details type definition | IETF | RFC XXXX, Section X |
+| description | Description of the authorization details type | IETF | RFC XXXX, Section X |
+| documentation_uri | URI of documentation for the authorization details type | IETF | RFC XXXX, Section X |
+| schema | JSON Schema describing one authorization details object of the type | IETF | RFC XXXX, Section X |
+| schema_uri | URI of a JSON Schema describing one authorization details object of the type | IETF | RFC XXXX, Section X |
+| examples | Example authorization details objects of the type | IETF | RFC XXXX, Section X |
 
 
 --- back
