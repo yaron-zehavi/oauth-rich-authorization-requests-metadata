@@ -4,8 +4,8 @@
 
 Web Authorization Protocol                                     Y. Zehavi
 Internet-Draft                             Raiffeisen Bank International
-Intended status: Standards Track                          23 August 2026
-Expires: 24 February 2027
+Intended status: Standards Track                        21 December 2026
+Expires: 24 June 2027
 
 
               OAuth 2.0 RAR Metadata and Error Remediation
@@ -61,7 +61,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 24 February 2027.
+   This Internet-Draft will expire on 24 June 2027.
 
 Copyright Notice
 
@@ -111,6 +111,7 @@ Table of Contents
    9.  IANA Considerations
      9.1.  OAuth 2.0 WWW-Authenticate Error Code Registry
      9.2.  OAuth Authorization Server Metadata Registry
+     9.3.  OAuth Authorization Details Type Metadata Registry
    10. Normative References
    Appendix A.  Examples
      A.1.  Authorization Server Metadata Examples
@@ -415,6 +416,14 @@ authorization_remediation=eyJhdXRob3JpemF0aW9uX2RldGFpbHMiOlt7InR5cGUiOiJkaX...
 
    "examples":  OPTIONAL.  An array of example authorization details
       objects.  Examples are non-normative.
+
+   An authorization details type metadata object MAY contain members in
+   addition to those defined by this specification.  Recipients MUST
+   ignore members they do not understand, unless another specification
+   governing a recognized member defines different processing
+   requirements.  Additional members of a type metadata object SHOULD be
+   registered in the OAuth Authorization Details Type Metadata registry
+   (Section 9.3).
 
    See Examples Appendix A.1 for non-normative response example.
 
@@ -742,6 +751,78 @@ authorization_remediation=eyJhdXRob3JpemF0aW9uX2RldGFpbHMiOlt7InR5cGUiOiJkaX...
 
                                   Table 3
 
+9.3.  OAuth Authorization Details Type Metadata Registry
+
+   This specification establishes the OAuth Authorization Details Type
+   Metadata registry for members of an authorization details type
+   metadata object.  The registry is maintained in the "OAuth
+   Parameters" registry group [IANA.oauth-parameters].
+
+   Values are registered on a Specification Required [RFC8126] basis
+   after a two-week review period on the oauth-ext-review@ietf.org
+   mailing list, on the advice of one or more Designated Experts, as for
+   the OAuth Authorization Server Metadata registry (Section 7.1 of
+   [RFC8414]).
+
+   Registration template:
+
+   Metadata Name:  The name of the member, for example "schema".  The
+      name is case sensitive.  Names that differ only in case SHOULD NOT
+      be registered.
+
+   Metadata Description:  Brief description of the member.
+
+   Change Controller:  For IETF Stream RFCs, "IETF".  For others, the
+      name of the responsible party.
+
+   Specification Document(s):  Reference to the document or documents
+      that specify the member, preferably including URIs that can be
+      used to retrieve copies of the documents.
+
+   Initial registry contents:
+
+    +===================+================+============+===============+
+    | Metadata Name     | Metadata       | Change     | Specification |
+    |                   | Description    | Controller | Document      |
+    +===================+================+============+===============+
+    | version           | Version of the | IETF       | RFC XXXX,     |
+    |                   | authorization  |            | Section X     |
+    |                   | details type   |            |               |
+    |                   | definition     |            |               |
+    +-------------------+----------------+------------+---------------+
+    | description       | Description of | IETF       | RFC XXXX,     |
+    |                   | the            |            | Section X     |
+    |                   | authorization  |            |               |
+    |                   | details type   |            |               |
+    +-------------------+----------------+------------+---------------+
+    | documentation_uri | URI of         | IETF       | RFC XXXX,     |
+    |                   | documentation  |            | Section X     |
+    |                   | for the        |            |               |
+    |                   | authorization  |            |               |
+    |                   | details type   |            |               |
+    +-------------------+----------------+------------+---------------+
+    | schema            | JSON Schema    | IETF       | RFC XXXX,     |
+    |                   | describing one |            | Section X     |
+    |                   | authorization  |            |               |
+    |                   | details object |            |               |
+    |                   | of the type    |            |               |
+    +-------------------+----------------+------------+---------------+
+    | schema_uri        | URI of a JSON  | IETF       | RFC XXXX,     |
+    |                   | Schema         |            | Section X     |
+    |                   | describing one |            |               |
+    |                   | authorization  |            |               |
+    |                   | details object |            |               |
+    |                   | of the type    |            |               |
+    +-------------------+----------------+------------+---------------+
+    | examples          | Example        | IETF       | RFC XXXX,     |
+    |                   | authorization  |            | Section X     |
+    |                   | details        |            |               |
+    |                   | objects of the |            |               |
+    |                   | type           |            |               |
+    +-------------------+----------------+------------+---------------+
+
+                                  Table 4
+
 10.  Normative References
 
    [IANA.oauth-parameters]
@@ -772,6 +853,11 @@ authorization_remediation=eyJhdXRob3JpemF0aW9uX2RldGFpbHMiOlt7InR5cGUiOiJkaX...
    [RFC7662]  Richer, J., Ed., "OAuth 2.0 Token Introspection",
               RFC 7662, DOI 10.17487/RFC7662, October 2015,
               <https://www.rfc-editor.org/rfc/rfc7662>.
+
+   [RFC8126]  Cotton, M., Leiba, B., and T. Narten, "Guidelines for
+              Writing an IANA Considerations Section in RFCs", BCP 26,
+              RFC 8126, DOI 10.17487/RFC8126, June 2017,
+              <https://www.rfc-editor.org/rfc/rfc8126>.
 
    [RFC8174]  Leiba, B., "Ambiguity of Uppercase vs Lowercase in RFC
               2119 Key Words", BCP 14, RFC 8174, DOI 10.17487/RFC8174,
